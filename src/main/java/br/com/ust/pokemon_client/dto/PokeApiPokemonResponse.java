@@ -1,25 +1,33 @@
 package br.com.ust.pokemon_client.dto;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
 import java.util.List;
 
+// Estrutura simplificada da PokeAPI para mapeamento
 @Data
-@NoArgsConstructor
-@JsonIgnoreProperties(ignoreUnknown = true)
-public class PokemonApiDTO {
-
-    // Campos mínimos requeridos
-    private Integer idPokeApi;
+public class PokeApiPokemonResponse {
+    private Integer id; // idPokeApi
     private String name;
     private Integer height;
     private Integer weight;
-    private String firstAbility;
-    private String typesAsCSV;
+    private List<AbilitySlot> abilities;
+    private List<TypeSlot> types;
 
+    @Data
+    public static class AbilitySlot {
+        private Ability ability;
+        @Data
+        public static class Ability {
+            private String name;
+        }
+    }
+
+    @Data
+    public static class TypeSlot {
+        private Type type;
+        @Data
+        public static class Type {
+            private String name;
+        }
+    }
 }
