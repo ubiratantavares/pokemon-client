@@ -1,48 +1,41 @@
 package br.com.ust.pokemon_client.model;
 
 import jakarta.persistence.*;
-
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import org.hibernate.annotations.NotFound;
-
-import jakarta.validation.constraints.*;
-
-import java.time.Instant;
+import jakarta.validation.constraints.NotNull;
+import lombok.Data;
+import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "TB_POKEMON")
-@Getter @Setter
-@NoArgsConstructor
-public class PokemonEntity {
+@Data // Lombok: gera getters, setters, toString, equals, hashCode
+public class Pokemon {
 
-    // chave primária local
+    // idLocal
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idLocal;
+    private Long id;
 
-    // Campos persistidos do PokeAPI
-    @Column(unique = true)
-    private int idPokeApi;
+    // idPokeApi
+    @NotNull
+    private Integer idPokeApi;
 
-    // incluindo validações @NotNull e @Size
-    @NotNull(message = "O nome é obrigatório")
-    @Size(min = 1, max = 50, message = "Nome inválido")
+    @NotNull
     private String name;
 
     private Integer height;
-    private Integer weight;
-    private String firstAbility;
 
-    // Lista de types como String CSV
+    private Integer weight;
+
+    // Primeira ability
+    private String ability;
+
+    // Lista de types (CSV)
     private String types;
 
-    // Campo de rastreamento do cache
-    private Instant cachedAt;
+    @NotNull
+    private LocalDateTime cachedAt;
 
-    // Campos gerenciados localmente
-    private Boolean favorite= false;
+    // Para o Requisito PATCH
+    private Boolean favorite = false;
+
     private String note;
-
 }
