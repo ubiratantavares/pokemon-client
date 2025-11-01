@@ -1,0 +1,55 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.7'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'br.com.ust'
+version = '0.0.1-SNAPSHOT'
+description = 'Microserviço que consome a PokeAPI v2 e persiste dados essenciais em H2.'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+// Spring Boot Essentials
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    // Para integração com PokeAPI (WebClient é preferível ao RestTemplate)
+    implementation 'org.springframework.boot:spring-boot-starter-webflux'
+    // H2 Database
+    runtimeOnly 'com.h2database:h2'
+    // Lombok (para getters/setters/constructors)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    // Validation (NotNull, Size, etc.)
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    // Caching
+    implementation 'org.springframework.boot:spring-boot-starter-cache'
+    // Spring Security, JWT, OAuth2 (Adicionar para os requisitos de segurança)
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.security:spring-security-oauth2-resource-server'
+    implementation 'org.springframework.security:spring-security-oauth2-jose'
+
+    // Testes
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
